@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Hawapani - Your personal weather dashboard with live forecasts, air quality and weather maps.">
+
+  <title>Hawapani | Weather Dashboard</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- JavaScript loads after HTML parsing -->
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- ================= HEADER ================= -->
+
+    <header class="navbar">
+
+      <a href="#weatherDashboard" class="logo" aria-label="Hawapani home">
+        <span class="logo-icon" aria-hidden="true"></span>
+        <span class="logo-text">Hawapani</span>
+      </a>
+
+      <nav class="nav-tabs" aria-label="Main navigation">
+
+        <button class="nav-tab active"
+                type="button"
+                data-nav="weather"
+                aria-current="page">
+          <i class="icon icon-cloud" aria-hidden="true"></i>
+          Weather
+        </button>
+
+        <button class="nav-tab"
+                type="button"
+                data-nav="map">
+          <i class="icon icon-map" aria-hidden="true"></i>
+          Map
+        </button>
+
+        <button class="nav-tab"
+                type="button"
+                data-nav="alerts">
+          <i class="icon icon-bell" aria-hidden="true"></i>
+          Alerts
+        </button>
+
+        <button class="nav-tab"
+                type="button"
+                data-nav="settings">
+          <i class="icon icon-settings" aria-hidden="true"></i>
+          Settings
+        </button>
+
+      </nav>
+
+      <div class="navbar-right">
+
+        <!-- Location search -->
+        <form class="search-box" id="searchForm" role="search">
+
+          <label class="visually-hidden" for="locationInput">
+            Search for a city
+          </label>
+
+          <i class="icon icon-search" aria-hidden="true"></i>
+
+          <input
+            type="search"
+            id="locationInput"
+            name="location"
+            placeholder="Search location..."
+            autocomplete="off"
+          >
+
+          <button type="submit" id="searchBtn">
+            Search
+          </button>
+
+        </form>
+
+      </div>
+
+    </header>
+
+
+    <!-- ================= MAIN DASHBOARD ================= -->
+
+    <main class="dashboard" id="weatherDashboard">
+
+      <!-- ========== CURRENT WEATHER ========== -->
+
+      <section class="card card-current"
+               aria-labelledby="currentWeatherHeading">
+
+        <div class="current-left">
+
+          <h2 class="location" id="currentWeatherHeading">
+
+            <i class="icon icon-pin" aria-hidden="true"></i>
+
+            <span data-field="location">Lucknow</span>
+
+            <i class="icon icon-chevron-right" aria-hidden="true"></i>
+
+          </h2>
+
+          <p class="condition" data-field="condition">
+            Partly cloudy · Feels like 24°
+          </p>
+
+          <div class="current-temp">
+
+            <span class="temp-value" data-field="temperature">
+              27°
+            </span>
+
+            <img
+              class="weather-icon-lg"
+              data-field="current-icon"
+              src="icons/partly-cloudy.svg"
+              alt="Partly cloudy"
+            >
+
+          </div>
+
+          <p class="temp-range">
+            <span>H: <strong data-field="high">29°</strong></span>
+            <span>L: <strong data-field="low">21°</strong></span>
+          </p>
+
+        </div>
+
+        <!-- Background image -->
+        <div class="current-bg" aria-hidden="true"></div>
+
+        <!-- Current weather statistics -->
+        <ul class="current-stats">
+
+          <li>
+            <i class="icon icon-humidity" aria-hidden="true"></i>
+            <span class="label">Humidity</span>
+            <span class="value" data-field="humidity">68%</span>
+          </li>
+
+          <li>
+            <i class="icon icon-wind" aria-hidden="true"></i>
+            <span class="label">Wind</span>
+            <span class="value" data-field="wind">12 km/h</span>
+          </li>
+
+          <li>
+            <i class="icon icon-uv" aria-hidden="true"></i>
+            <span class="label">UV Index</span>
+            <span class="value" data-field="uv">4 (Moderate)</span>
+          </li>
+
+          <li>
+            <i class="icon icon-pressure" aria-hidden="true"></i>
+            <span class="label">Pressure</span>
+            <span class="value" data-field="pressure">1018 hPa</span>
+          </li>
+
+        </ul>
+
+      </section>
+
+
+      <!-- ========== HOURLY FORECAST ========== -->
+
+      <section class="card card-hourly"
+               aria-labelledby="hourlyHeading">
+
+        <div class="card-header">
+
+          <h2 id="hourlyHeading">Next Hours</h2>
+
+          <button class="see-all" type="button" data-action="show-hourly">
+            See all
+          </button>
+
+        </div>
+
+        <!-- JavaScript generates hourly forecast items here -->
+        <ul class="hourly-list" id="hourlyList">
+          <li class="loading-message">Loading hourly forecast...</li>
+        </ul>
+
+      </section>
+
+
+      <!-- ========== 7-DAY FORECAST ========== -->
+
+      <section class="card card-forecast"
+               aria-labelledby="forecastHeading">
+
+        <div class="card-header">
+
+          <h2 id="forecastHeading">7-Day Forecast</h2>
+
+          <button class="see-all" type="button" data-action="show-forecast">
+            See all
+          </button>
+
+        </div>
+
+        <!-- JavaScript generates forecast days here -->
+        <ul class="forecast-list" id="forecastList">
+          <li class="loading-message">Loading weekly forecast...</li>
+        </ul>
+
+      </section>
+
+
+      <!-- ========== PRECIPITATION ========== -->
+
+      <section class="card card-precip"
+               aria-labelledby="precipHeading">
+
+        <div class="card-header">
+
+          <div>
+            <h2 id="precipHeading">Precipitation</h2>
+            <p class="subtitle">Last 24 hours</p>
+          </div>
+
+          <button class="see-all" type="button" data-action="show-precipitation">
+            See all
+          </button>
+
+        </div>
+
+        <!-- Chart generated using JavaScript and Canvas -->
+        <div class="chart-wrap">
+
+          <canvas
+            id="precipChart"
+            role="img"
+            aria-label="Precipitation levels over the last 24 hours">
+          </canvas>
+
+        </div>
+
+        <div class="precip-stats">
+
+          <div class="stat">
+            <i class="icon icon-drop" aria-hidden="true"></i>
+            <span class="label">Total</span>
+            <span class="value" data-field="precip-total">8.4 mm</span>
+          </div>
+
+          <div class="stat">
+            <i class="icon icon-drop" aria-hidden="true"></i>
+            <span class="label">Probability</span>
+            <span class="value" data-field="precip-probability">42%</span>
+          </div>
+
+          <div class="stat">
+            <i class="icon icon-umbrella" aria-hidden="true"></i>
+            <span class="label">Max intensity</span>
+            <span class="value" data-field="precip-intensity">2.1 mm/h</span>
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ========== AIR QUALITY ========== -->
+
+      <section class="card card-aqi"
+               aria-labelledby="aqiHeading">
+
+        <h2 id="aqiHeading">Air Quality</h2>
+
+        <p class="aqi-status" data-field="aqi-status">Good</p>
+
+        <div class="aqi-gauge"
+             role="img"
+             aria-label="Air Quality Index: 42">
+
+          <svg viewBox="0 0 120 120" aria-hidden="true">
+            <!-- Add background and progress circles here -->
+          </svg>
+
+          <div class="aqi-center">
+
+            <span class="aqi-value" data-field="aqi-value">42</span>
+
+            <span class="aqi-unit">AQI</span>
+
+          </div>
+
+        </div>
+
+        <p class="aqi-note">
+          <i class="icon icon-leaf" aria-hidden="true"></i>
+          <span data-field="aqi-description">
+            Air quality is satisfactory and poses little risk.
+          </span>
+        </p>
+
+      </section>
+
+
+      <!-- ========== WEATHER MAP ========== -->
+
+      <section class="card card-maps"
+               id="weatherMapSection"
+               aria-labelledby="mapHeading">
+
+        <h2 id="mapHeading">Weather Maps</h2>
+
+        <div class="map-container">
+
+          <!-- Map library will render inside this element -->
+          <div
+            id="weatherMap"
+            role="application"
+            aria-label="Interactive weather map">
+          </div>
+
+          <!-- Map labels -->
+          <span class="map-pin" data-field="map-location">Lucknow</span>
+
+          <span class="map-label">Kanpur</span>
+
+          <span class="map-label">Ayodhya</span>
+
+          <!-- Map legend -->
+          <ul class="map-legend">
+            <li>Heavy</li>
+            <li>Moderate</li>
+            <li>Light</li>
+          </ul>
+
+          <!-- Zoom controls -->
+          <div class="map-zoom">
+
+            <button type="button" id="zoomIn" aria-label="Zoom in">
+              +
+            </button>
+
+            <button type="button" id="zoomOut" aria-label="Zoom out">
+              −
+            </button>
+
+          </div>
+
+          <!-- Weather map layers -->
+          <div class="map-layers">
+
+            <button
+              type="button"
+              class="layer-btn active"
+              data-layer="precipitation"
+              aria-pressed="true">
+              <i class="icon icon-drop" aria-hidden="true"></i>
+              Precipitation
+            </button>
+
+            <button
+              type="button"
+              class="layer-btn"
+              data-layer="temperature"
+              aria-pressed="false">
+              <i class="icon icon-thermo" aria-hidden="true"></i>
+              Temperature
+            </button>
+
+            <button
+              type="button"
+              class="layer-btn"
+              data-layer="wind"
+              aria-pressed="false">
+              <i class="icon icon-wind" aria-hidden="true"></i>
+              Wind
+            </button>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ========== SUN & MOON ========== -->
+
+      <section class="card card-sunmoon"
+               aria-labelledby="sunmoonHeading">
+
+        <div class="card-header">
+
+          <h2 id="sunmoonHeading">Sun & Moon</h2>
+
+          <button class="see-all" type="button" data-action="show-sunmoon">
+            See all
+          </button>
+
+        </div>
+
+        <!-- Sunrise and sunset -->
+        <div class="sun-arc">
+
+          <svg viewBox="0 0 300 120" aria-hidden="true">
+            <!-- Add sunrise/sunset arc and sun marker here -->
+          </svg>
+
+          <div class="sun-times">
+
+            <div>
+              <span class="label">Sunrise</span>
+              <span class="value" data-field="sunrise">6:12 AM</span>
+            </div>
+
+            <div>
+              <span class="label">Sunset</span>
+              <span class="value" data-field="sunset">7:48 PM</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Moon information -->
+        <div class="moon">
+
+          <img
+            class="moon-img"
+            data-field="moon-icon"
+            src="icons/moon-waxing-gibbous.png"
+            alt="Waxing gibbous moon">
+
+          <div class="moon-info">
+
+            <span class="label">Moon Phase</span>
+
+            <strong data-field="moon-phase">Waxing Gibbous</strong>
+
+            <span class="label">
+              Illumination
+              <strong class="value" data-field="moon-illumination">68%</strong>
+            </span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- ========== WEATHER DETAILS ========== -->
+
+      <section class="card card-details"
+               aria-labelledby="detailsHeading">
+
+        <h2 id="detailsHeading">Details</h2>
+
+        <ul class="details-list">
+
+          <li>
+            <i class="icon icon-thermo" aria-hidden="true"></i>
+            <span class="label">Feels like</span>
+            <span class="value" data-field="feels-like">24°</span>
+          </li>
+
+          <li>
+            <i class="icon icon-drop" aria-hidden="true"></i>
+            <span class="label">Dew point</span>
+            <span class="value" data-field="dew-point">11°</span>
+          </li>
+
+          <li>
+            <i class="icon icon-eye" aria-hidden="true"></i>
+            <span class="label">Visibility</span>
+            <span class="value" data-field="visibility">16 km</span>
+          </li>
+
+          <li>
+            <i class="icon icon-cloud" aria-hidden="true"></i>
+            <span class="label">Cloud cover</span>
+            <span class="value" data-field="cloud-cover">62%</span>
+          </li>
+
+          <li>
+            <i class="icon icon-wind" aria-hidden="true"></i>
+            <span class="label">Wind gusts</span>
+            <span class="value" data-field="wind-gusts">24 km/h</span>
+          </li>
+
+          <li>
+            <i class="icon icon-pressure" aria-hidden="true"></i>
+            <span class="label">Pressure</span>
+            <span class="value" data-field="details-pressure">1018 hPa</span>
+          </li>
+
+        </ul>
+
+      </section>
+
+    </main>
+
+
+    <!-- ================= APP STATUS ================= -->
+
+    <p class="app-status" id="appStatus" role="status" aria-live="polite"></p>
+
+
+    <!-- ================= JAVASCRIPT TEMPLATES ================= -->
+
+    <!-- Hourly forecast template -->
+    <template id="hourlyTemplate">
+
+      <li class="hour">
+
+        <span class="hour-time" data-field="time"></span>
+
+        <img class="hour-icon" data-field="icon" src="" alt="">
+
+        <span class="hour-temp" data-field="temperature"></span>
+
+        <span class="hour-wind">
+          <i class="icon icon-wind" aria-hidden="true"></i>
+          <span data-field="wind"></span>
+        </span>
+
+      </li>
+
+    </template>
+
+
+    <!-- Daily forecast template -->
+    <template id="forecastTemplate">
+
+      <li class="forecast-day">
+
+        <span class="day-name" data-field="day"></span>
+
+        <span class="day-date" data-field="date"></span>
+
+        <img class="day-icon" data-field="icon" src="" alt="">
+
+        <span class="temp-high" data-field="high"></span>
+
+        <span class="temp-low" data-field="low"></span>
+
+        <span class="day-wind">
+          <i class="icon icon-wind" aria-hidden="true"></i>
+          <span data-field="wind"></span>
+        </span>
+
+      </li>
+
+    </template>
+
+  </div>
+
+</body>
+</html>

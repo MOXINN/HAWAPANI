@@ -1,0 +1,1773 @@
+/* 
+/* =========================================
+   1. ROOT VARIABLES & THEMES
+========================================= */
+
+:root {
+  --bg-primary: #e8f5f7;
+  --bg-secondary: #d7edf2;
+  --card-bg: rgba(255, 255, 255, 0.76);
+  --card-bg-solid: #f5fcfd;
+
+  --text-primary: #142538;
+  --text-secondary: #63788c;
+  --text-muted: #899aaa;
+
+  --border-color: rgba(118, 160, 180, 0.22);
+
+  --accent: #239bd6;
+  --accent-hover: #147db8;
+  --accent-light: rgba(35, 155, 214, 0.12);
+
+  --good: #58bc83;
+  --warning: #efbf52;
+  --danger: #e66b73;
+
+  --shadow: 0 8px 30px rgba(49, 105, 130, 0.08);
+  --card-shadow: 0 3px 14px rgba(49, 105, 130, 0.06);
+
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+
+  --transition: 0.25s ease;
+
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+/* Dark theme */
+
+html[data-theme="dark"] {
+  --bg-primary: #07111f;
+  --bg-secondary: #0b1929;
+  --card-bg: rgba(10, 25, 42, 0.94);
+  --card-bg-solid: #0d2034;
+
+  --text-primary: #f2f7ff;
+  --text-secondary: #a0b1c7;
+  --text-muted: #71859d;
+
+  --border-color: rgba(117, 165, 205, 0.2);
+
+  --accent: #35aafa;
+  --accent-hover: #64baff;
+  --accent-light: rgba(53, 170, 250, 0.13);
+
+  --good: #48d69a;
+  --warning: #f1c65b;
+  --danger: #ff747e;
+
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  --card-shadow: 0 4px 18px rgba(0, 0, 0, 0.13);
+}
+
+
+/* =========================================
+   2. GLOBAL RESET
+========================================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  padding: 24px;
+  color: var(--text-primary);
+
+  background:
+    radial-gradient(circle at 10% 10%, #d3edf8, transparent 35%),
+    radial-gradient(circle at 90% 85%, #d1edec, transparent 35%),
+    var(--bg-primary);
+
+  transition:
+    background var(--transition),
+    color var(--transition);
+}
+
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 10% 10%, #122e4b, transparent 38%),
+    radial-gradient(circle at 90% 85%, #102c3d, transparent 35%),
+    var(--bg-primary);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+
+/* =========================================
+   3. MAIN APP CONTAINER
+========================================= */
+
+.app {
+  width: 100%;
+  max-width: 1600px;
+  min-height: calc(100vh - 48px);
+  margin: 0 auto;
+  padding: 25px;
+
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 28px;
+
+  box-shadow: var(--shadow);
+
+  transition: background var(--transition);
+}
+
+
+/* =========================================
+   4. NAVBAR
+========================================= */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  min-height: 55px;
+  margin-bottom: 25px;
+}
+
+/* Logo */
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+
+  flex-shrink: 0;
+
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+
+.logo-icon {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 14px;
+
+  background: linear-gradient(145deg, #51bde9, #2489d5);
+  box-shadow: 0 5px 15px rgba(35, 155, 214, 0.2);
+}
+
+.logo-icon::before {
+  content: "☀";
+  color: white;
+  font-size: 21px;
+}
+
+.logo-text {
+  color: var(--text-primary);
+}
+
+/* Navigation tabs */
+
+.nav-tabs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+
+  padding: 5px;
+
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 30px;
+}
+
+.nav-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  padding: 11px 17px;
+
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+  border-radius: 25px;
+
+  font-size: 13px;
+  font-weight: 500;
+
+  transition: var(--transition);
+}
+
+.nav-tab:hover {
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.nav-tab.active {
+  color: white;
+  background: linear-gradient(135deg, #269cda, #147dbb);
+  box-shadow: 0 3px 10px rgba(35, 155, 214, 0.2);
+}
+
+/* Navbar right section */
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Search box */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  width: 265px;
+  min-height: 42px;
+  padding: 5px 8px 5px 15px;
+
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 25px;
+
+  transition: var(--transition);
+}
+
+.search-box:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+
+  color: var(--text-primary);
+  background: transparent;
+  border: none;
+  outline: none;
+
+  font-size: 12px;
+}
+
+.search-box input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-box button {
+  padding: 7px 11px;
+
+  color: white;
+  background: var(--accent);
+  border: none;
+  border-radius: 20px;
+
+  font-size: 11px;
+
+  transition: var(--transition);
+}
+
+.search-box button:hover {
+  background: var(--accent-hover);
+}
+
+
+/* =========================================
+   5. DASHBOARD GRID
+========================================= */
+
+.dashboard {
+  display: grid;
+
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+
+  gap: 14px;
+  align-items: stretch;
+}
+
+/* Common card styling */
+
+.card {
+  min-width: 0;
+  padding: 18px;
+
+  position: relative;
+
+  color: var(--text-primary);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+
+  box-shadow: var(--card-shadow);
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+
+  transition:
+    transform var(--transition),
+    background var(--transition),
+    border-color var(--transition);
+}
+
+.card:hover {
+  border-color: rgba(35, 155, 214, 0.3);
+}
+
+
+/* =========================================
+   6. COMMON CARD ELEMENTS
+========================================= */
+
+.card h2,
+.card h3 {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+
+  margin-bottom: 20px;
+}
+
+.see-all {
+  flex-shrink: 0;
+
+  color: var(--text-secondary);
+  background: transparent;
+  border: none;
+
+  font-size: 11px;
+
+  transition: color var(--transition);
+}
+
+.see-all:hover {
+  color: var(--accent);
+}
+
+.subtitle {
+  margin-top: 5px;
+
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.label {
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+.value {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   7. ICON PLACEHOLDERS
+========================================= */
+
+/*
+   These styles provide icon sizing and alignment.
+   Your icon library or SVG files should supply
+   the actual icon graphics.
+*/
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+
+  font-style: normal;
+  vertical-align: middle;
+}
+
+.current-stats .icon,
+.details-list .icon {
+  color: var(--accent);
+}
+
+
+/* =========================================
+   8. CURRENT WEATHER HERO CARD
+========================================= */
+
+.card-current {
+  grid-column: span 8;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 195px;
+  align-items: center;
+
+  min-height: 225px;
+  padding: 22px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(42, 135, 174, 0.92),
+      rgba(100, 174, 195, 0.68)
+    );
+  
+  color: white;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Different background for dark theme */
+
+html[data-theme="dark"] .card-current {
+  background:
+    linear-gradient(
+      110deg,
+      rgba(9, 24, 46, 0.97),
+      rgba(19, 53, 79, 0.93)
+    );
+}
+
+/* Current weather background decoration */
+
+.current-bg {
+  position: absolute;
+  inset: 0 195px 0 0;
+
+  z-index: 0;
+
+  pointer-events: none;
+
+  background:
+    radial-gradient(ellipse at 72% 60%, rgba(255, 255, 255, 0.30), transparent 32%),
+    radial-gradient(ellipse at 35% 100%, rgba(255, 255, 255, 0.25), transparent 40%),
+    linear-gradient(120deg, rgba(87, 176, 205, 0.15), rgba(34, 106, 150, 0.12));
+}
+
+html[data-theme="dark"] .current-bg {
+  background:
+    radial-gradient(ellipse at 72% 60%, rgba(73, 139, 194, 0.22), transparent 32%),
+    linear-gradient(120deg, rgba(30, 91, 135, 0.2), rgba(3, 15, 30, 0.2));
+}
+
+.current-left {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.current-left h2,
+.current-left p,
+.card-current .label,
+.card-current .value {
+  color: white;
+}
+
+/* Location */
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  font-size: 21px !important;
+  font-weight: 600;
+}
+
+.condition {
+  margin-top: 8px;
+
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+/* Current temperature */
+
+.current-temp {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin-top: 14px;
+}
+
+.temp-value {
+  font-size: clamp(55px, 5vw, 79px);
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -4px;
+}
+
+.weather-icon-lg {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.temp-range {
+  display: flex;
+  gap: 15px;
+
+  margin-top: 13px;
+
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* Current weather statistics */
+
+.current-stats {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 19px;
+
+  height: 100%;
+  padding-left: 18px;
+
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.current-stats li {
+  display: grid;
+
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.current-stats .label {
+  font-size: 11px;
+}
+
+.current-stats .value {
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.current-stats small {
+  font-size: 9px;
+}
+
+
+/* =========================================
+   9. HOURLY FORECAST
+========================================= */
+
+.card-hourly {
+  grid-column: span 4;
+  min-height: 225px;
+}
+
+.hourly-list {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+
+  gap: 0;
+
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.hour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+
+  min-width: 0;
+  min-height: 145px;
+  padding: 3px 5px;
+
+  border-right: 1px solid var(--border-color);
+}
+
+.hour:last-child {
+  border-right: none;
+}
+
+.hour-time {
+  color: var(--text-secondary);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.hour-icon {
+  width: 33px;
+  height: 33px;
+  object-fit: contain;
+}
+
+.hour-temp {
+  color: var(--text-primary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.hour-wind {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  color: var(--text-secondary);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   10. 7-DAY FORECAST
+========================================= */
+
+.card-forecast {
+  grid-column: span 6;
+  min-height: 240px;
+}
+
+.forecast-list {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+
+  gap: 0;
+  overflow-x: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+}
+
+.forecast-day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+
+  min-width: 0;
+  min-height: 165px;
+  padding: 3px 5px;
+
+  border-right: 1px solid var(--border-color);
+}
+
+.forecast-day:last-child {
+  border-right: none;
+}
+
+.day-name {
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.day-date {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.day-icon {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+
+  margin: 3px 0;
+}
+
+.temp-high {
+  color: var(--text-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.temp-low {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.day-wind {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  margin-top: auto;
+
+  color: var(--text-secondary);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+
+/* =========================================
+   11. PRECIPITATION CARD
+========================================= */
+
+.card-precip {
+  grid-column: span 4;
+  min-height: 240px;
+}
+
+.chart-wrap {
+  position: relative;
+
+  width: 100%;
+  height: 125px;
+
+  margin-bottom: 12px;
+}
+
+#precipChart {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+}
+
+.precip-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 8px;
+
+  padding-top: 13px;
+
+  border-top: 1px solid var(--border-color);
+}
+
+.precip-stats .stat {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+
+  align-items: center;
+  gap: 3px 7px;
+
+  min-width: 0;
+}
+
+.precip-stats .stat .icon {
+  grid-row: span 2;
+  color: var(--accent);
+  font-size: 16px;
+}
+
+.precip-stats .label {
+  font-size: 10px;
+}
+
+.precip-stats .value {
+  font-size: 12px;
+}
+
+
+/* =========================================
+   12. AIR QUALITY CARD
+========================================= */
+
+.card-aqi {
+  grid-column: span 2;
+  min-height: 240px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.aqi-status {
+  margin-top: 6px;
+
+  color: var(--good);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* AQI circular gauge */
+
+.aqi-gauge {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 112px;
+  height: 112px;
+
+  margin: 12px auto;
+
+  border-radius: 50%;
+}
+
+.aqi-gauge::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: 50%;
+
+  background:
+    conic-gradient(
+      from 225deg,
+      #65c77e 0deg,
+      #c6d94d 110deg,
+      #dce7ed 112deg,
+      #dce7ed 270deg,
+      transparent 270deg
+    );
+
+  -webkit-mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 9px),
+    #000 calc(100% - 8px)
+  );
+
+  mask: radial-gradient(
+    farthest-side,
+    transparent calc(100% - 9px),
+    #000 calc(100% - 8px)
+  );
+}
+
+html[data-theme="dark"] .aqi-gauge::before {
+  background:
+    conic-gradient(
+      from 225deg,
+      #55da9b 0deg,
+      #b9d84b 110deg,
+      #243d53 112deg,
+      #243d53 270deg,
+      transparent 270deg
+    );
+}
+
+.aqi-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.aqi-value {
+  color: var(--text-primary);
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.aqi-unit {
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.aqi-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+
+  margin-top: auto;
+
+  color: var(--text-secondary);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.aqi-note .icon {
+  color: var(--good);
+}
+
+
+/* =========================================
+   13. WEATHER MAP CARD
+========================================= */
+
+.card-maps {
+  grid-column: span 6;
+  min-height: 260px;
+}
+
+.card-maps h2 {
+  margin-bottom: 12px;
+}
+
+.map-container {
+  position: relative;
+
+  width: 100%;
+  height: 215px;
+
+  overflow: hidden;
+
+  border-radius: var(--radius-md);
+  background: #b8e3df;
+}
+
+/* Simulated map background.
+   Replace this with Leaflet or another map library. */
+
+#weatherMap {
+  position: absolute;
+  inset: 0;
+
+  background:
+    radial-gradient(ellipse at 25% 30%, rgba(40, 130, 230, 0.65), transparent 27%),
+    radial-gradient(ellipse at 65% 35%, rgba(32, 170, 130, 0.7), transparent 25%),
+    radial-gradient(ellipse at 48% 80%, rgba(32, 130, 210, 0.65), transparent 30%),
+    linear-gradient(135deg, #c8e9df, #8ed0c3);
+}
+
+html[data-theme="dark"] #weatherMap {
+  background:
+    radial-gradient(ellipse at 25% 30%, rgba(24, 80, 190, 0.85), transparent 27%),
+    radial-gradient(ellipse at 65% 35%, rgba(22, 160, 115, 0.65), transparent 25%),
+    radial-gradient(ellipse at 48% 80%, rgba(20, 110, 200, 0.75), transparent 30%),
+    linear-gradient(135deg, #122c3f, #173c4c);
+}
+
+/* Map pin */
+
+.map-pin {
+  position: absolute;
+  top: 42%;
+  left: 48%;
+  z-index: 2;
+
+  padding: 5px 9px;
+
+  color: #ffffff;
+  background: #167dc3;
+  border: 2px solid white;
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.map-label {
+  position: absolute;
+  z-index: 2;
+
+  color: #17374a;
+  font-size: 10px;
+  font-weight: 600;
+
+  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+}
+
+html[data-theme="dark"] .map-label {
+  color: white;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+}
+
+.map-label:nth-of-type(2) {
+  top: 18%;
+  right: 25%;
+}
+
+.map-label:nth-of-type(3) {
+  bottom: 25%;
+  right: 18%;
+}
+
+/* Map legend */
+
+.map-legend {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 2;
+
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  padding: 10px;
+
+  color: #fff;
+  background: rgba(10, 40, 60, 0.65);
+  border-radius: 9px;
+
+  font-size: 9px;
+}
+
+/* Map zoom */
+
+.map-zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 58px;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.map-zoom button {
+  display: grid;
+  place-items: center;
+
+  width: 30px;
+  height: 30px;
+
+  color: #18344c;
+  background: white;
+  border: none;
+  border-radius: 7px;
+
+  font-size: 19px;
+
+  transition: var(--transition);
+}
+
+.map-zoom button:hover {
+  background: #dceffa;
+}
+
+/* Map layer buttons */
+
+.map-layers {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  z-index: 3;
+
+  display: flex;
+  gap: 6px;
+}
+
+.layer-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  padding: 8px 12px;
+
+  color: #29465a;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 20px;
+
+  font-size: 9px;
+  white-space: nowrap;
+
+  transition: var(--transition);
+}
+
+.layer-btn:hover,
+.layer-btn.active {
+  color: #137db9;
+  background: white;
+  border-color: var(--accent);
+}
+
+.layer-btn.active {
+  box-shadow: 0 2px 9px rgba(35, 155, 214, 0.18);
+}
+
+
+/* =========================================
+   14. SUN & MOON CARD
+========================================= */
+
+.card-sunmoon {
+  grid-column: span 3;
+  min-height: 260px;
+}
+
+.sun-arc {
+  position: relative;
+
+  width: 100%;
+  height: 115px;
+}
+
+/* Arc decoration */
+
+.sun-arc::before {
+  content: "";
+
+  position: absolute;
+  top: 25px;
+  left: 16%;
+  width: 68%;
+  height: 75px;
+
+  border: 1px solid transparent;
+  border-top: 2px solid #efbd42;
+  border-radius: 50% 50% 0 0;
+}
+
+.sun-arc svg {
+  width: 100%;
+  height: 100%;
+}
+
+.sun-times {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+
+  display: flex;
+  justify-content: space-between;
+
+  width: 100%;
+}
+
+.sun-times div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sun-times div:last-child {
+  text-align: right;
+}
+
+.sun-times .value {
+  font-size: 13px;
+}
+
+/* Moon information */
+
+.moon {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-top: 17px;
+  padding-top: 14px;
+
+  border-top: 1px solid var(--border-color);
+}
+
+.moon-img {
+  width: 49px;
+  height: 49px;
+
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.moon-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.moon-info strong {
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.moon-info .label:last-child {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+
+/* =========================================
+   15. WEATHER DETAILS
+========================================= */
+
+.card-details {
+  grid-column: span 3;
+  min-height: 260px;
+}
+
+.card-details h2 {
+  margin-bottom: 12px;
+}
+
+.details-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.details-list li {
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr) auto;
+
+  align-items: center;
+  gap: 9px;
+
+  padding: 9px 0;
+
+  border-bottom: 1px solid var(--border-color);
+}
+
+.details-list li:last-child {
+  border-bottom: none;
+}
+
+.details-list .icon {
+  color: var(--accent);
+}
+
+.details-list .label {
+  font-size: 10px;
+}
+
+.details-list .value {
+  font-size: 11px;
+}
+
+
+/* =========================================
+   16. LOADING & STATUS MESSAGES
+========================================= */
+
+.loading-message {
+  padding: 15px;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.app-status {
+  min-height: 20px;
+  margin-top: 12px;
+
+  color: var(--text-secondary);
+  font-size: 12px;
+  text-align: center;
+}
+
+
+/* =========================================
+   17. SCROLLBAR STYLING
+========================================= */
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-muted) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-muted);
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+
+/* =========================================
+   18. RESPONSIVE DESIGN
+========================================= */
+
+/* Medium laptops and tablets */
+
+@media (max-width: 1200px) {
+
+  body {
+    padding: 15px;
+  }
+
+  .app {
+    padding: 18px;
+  }
+
+  .navbar {
+    gap: 12px;
+  }
+
+  .nav-tab {
+    padding: 10px 12px;
+  }
+
+  .search-box {
+    width: 210px;
+  }
+
+  .dashboard {
+    gap: 12px;
+  }
+
+  .card {
+    padding: 15px;
+  }
+
+  .card-current {
+    grid-template-columns: minmax(0, 1fr) 175px;
+  }
+
+  .current-bg {
+    right: 175px;
+  }
+
+  .current-stats {
+    padding-left: 12px;
+    gap: 16px;
+  }
+
+  .card-aqi {
+    padding: 14px 10px;
+  }
+
+  .aqi-gauge {
+    width: 95px;
+    height: 95px;
+  }
+
+  .precip-stats .stat {
+    gap: 3px;
+  }
+
+  .precip-stats .label {
+    font-size: 9px;
+  }
+}
+
+
+/* Tablets */
+
+@media (max-width: 900px) {
+
+  body {
+    padding: 10px;
+  }
+
+  .app {
+    padding: 15px;
+    border-radius: 20px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .logo {
+    margin-right: auto;
+  }
+
+  .nav-tabs {
+    order: 3;
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .nav-tab {
+    flex: 1;
+  }
+
+  .navbar-right {
+    margin-left: auto;
+  }
+
+  .card-current {
+    grid-column: span 12;
+  }
+
+  .card-hourly {
+    grid-column: span 12;
+  }
+
+  .card-forecast {
+    grid-column: span 7;
+  }
+
+  .card-precip {
+    grid-column: span 5;
+  }
+
+  .card-aqi {
+    grid-column: span 5;
+  }
+
+  .card-maps {
+    grid-column: span 7;
+  }
+
+  .card-sunmoon {
+    grid-column: span 6;
+  }
+
+  .card-details {
+    grid-column: span 6;
+  }
+
+  .hourly-list {
+    grid-template-columns: repeat(6, minmax(75px, 1fr));
+  }
+
+  .forecast-list {
+    grid-template-columns: repeat(7, minmax(65px, 1fr));
+  }
+
+  .hour {
+    min-height: 130px;
+  }
+
+  .forecast-day {
+    min-height: 155px;
+  }
+}
+
+
+/* Mobile devices */
+
+@media (max-width: 600px) {
+
+  body {
+    padding: 0;
+  }
+
+  .app {
+    min-height: 100vh;
+    padding: 13px;
+
+    border: none;
+    border-radius: 0;
+  }
+
+  .navbar {
+    gap: 13px;
+    margin-bottom: 17px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .navbar-right {
+    width: 100%;
+    margin: 0;
+  }
+
+  .search-box {
+    width: 100%;
+  }
+
+  .nav-tabs {
+    gap: 2px;
+    padding: 4px;
+    overflow-x: auto;
+  }
+
+  .nav-tab {
+    flex: 1;
+    gap: 5px;
+    padding: 10px 6px;
+
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .dashboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .card {
+    grid-column: span 2;
+    padding: 14px;
+    border-radius: 15px;
+  }
+
+  /* Current weather */
+
+  .card-current {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+
+    min-height: auto;
+    padding: 18px;
+  }
+
+  .current-bg {
+    inset: 0;
+  }
+
+  .current-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+
+    padding: 15px 0 0;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-left: none;
+  }
+
+  .current-stats li {
+    grid-template-columns: 20px 1fr;
+    gap: 3px 6px;
+  }
+
+  .current-stats .value {
+    grid-column: 2;
+  }
+
+  .temp-value {
+    font-size: 65px;
+  }
+
+  .weather-icon-lg {
+    width: 60px;
+    height: 60px;
+  }
+
+  /* Hourly forecast */
+
+  .card-hourly {
+    min-height: auto;
+  }
+
+  .hourly-list {
+    grid-template-columns: repeat(6, 75px);
+  }
+
+  /* Seven-day forecast */
+
+  .forecast-list {
+    grid-template-columns: repeat(7, 68px);
+  }
+
+  /* Precipitation */
+
+  .card-precip {
+    min-height: auto;
+  }
+
+  .chart-wrap {
+    height: 120px;
+  }
+
+  .precip-stats {
+    gap: 5px;
+  }
+
+  .precip-stats .stat {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .precip-stats .stat .icon {
+    grid-row: auto;
+    margin: 0 auto;
+  }
+
+  .precip-stats .label {
+    font-size: 9px;
+  }
+
+  .precip-stats .value {
+    font-size: 11px;
+  }
+
+  /* Air quality */
+
+  .card-aqi {
+    grid-column: span 1;
+    min-height: 230px;
+    padding: 13px;
+  }
+
+  .aqi-gauge {
+    width: 90px;
+    height: 90px;
+  }
+
+  .aqi-value {
+    font-size: 25px;
+  }
+
+  .aqi-note {
+    font-size: 9px;
+  }
+
+  /* Map */
+
+  .card-maps {
+    grid-column: span 2;
+  }
+
+  .map-container {
+    height: 200px;
+  }
+
+  .layer-btn {
+    padding: 7px 9px;
+    font-size: 8px;
+  }
+
+  /* Sun and moon */
+
+  .card-sunmoon {
+    grid-column: span 1;
+    min-height: 230px;
+    padding: 12px;
+  }
+
+  .card-sunmoon .card-header {
+    gap: 5px;
+  }
+
+  .card-sunmoon h2 {
+    font-size: 14px;
+  }
+
+  .moon {
+    gap: 8px;
+  }
+
+  .moon-img {
+    width: 38px;
+    height: 38px;
+  }
+
+  /* Details */
+
+  .card-details {
+    grid-column: span 1;
+    min-height: 230px;
+    padding: 12px;
+  }
+
+  .details-list li {
+    gap: 5px;
+  }
+
+  .details-list .label {
+    font-size: 9px;
+  }
+
+  .details-list .value {
+    font-size: 10px;
+  }
+
+}
+
+
+/* Very small phones */
+
+@media (max-width: 380px) {
+
+  .nav-tab {
+    font-size: 9px;
+    padding: 9px 4px;
+  }
+
+  .dashboard {
+    gap: 8px;
+  }
+
+  .card {
+    padding: 12px;
+  }
+
+  .card-aqi,
+  .card-sunmoon,
+  .card-details {
+    grid-column: span 2;
+  }
+
+  .current-stats {
+    gap: 12px;
+  }
+
+  .precip-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+
+/* =========================================
+   19. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+} */
