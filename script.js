@@ -58,6 +58,164 @@ const weatherConditions = {
     99: "Thunderstorm with heavy hail"
 };
 
+//-------------------------
+// snow fall animation
+//-------------------------
+let snowEffect = null;
+function startSnowfall() {
+    if (snowEffect) return;
+    snowEffect = window.FluriFallingSnow.createFallingSnow({
+        amount: 1,
+        style: "mixed",
+        wind: 0.2
+    });
+}
+function stopSnowfall() {
+    if (!snowEffect) return;
+    snowEffect.destroy();
+    snowEffect = null;
+}
+
+
+//-------------------
+// rain effect
+//-------------------
+const rainCanvas = document.getElementById("rainEffect");
+const rainCtx = rainCanvas.getContext("2d");
+
+let rainDrops = [];
+let rainAnimationId = null;
+let rainIntensity = 1;
+
+function resizeRainCanvas() {
+    const dpr = window.devicePixelRatio || 1;
+    rainCanvas.width = window.innerWidth * dpr;
+    rainCanvas.height = window.innerHeight * dpr;
+    rainCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resizeRainCanvas);
+resizeRainCanvas();
+function startRain(intensity) {
+    const settings = {
+        light: 100,
+        moderate: 220,
+        heavy: 400
+    };
+    rainIntensity = settings[intensity] || 100;
+    rainCanvas.classList.add("active");
+    rainDrops = Array.from({ length: rainIntensity }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        length: Math.random() * 15 + 10,
+        speed: Math.random() * 8 + 8
+    }));
+    if (!rainAnimationId) {
+        animateRain();
+    }
+}
+function animateRain() {
+    rainCtx.clearRect(
+        0, 0,
+        window.innerWidth,
+        window.innerHeight
+    );
+    const isLightTheme =
+    document.documentElement.dataset.theme === "light";
+    rainCtx.strokeStyle = isLightTheme ? "rgba(55, 80, 115, 0.65)" : "rgba(190, 215, 255, 0.70)";
+    rainCtx.lineWidth = isLightTheme ? 1.3 : 1.1;
+    rainDrops.forEach(drop => {
+        rainCtx.beginPath();
+        rainCtx.moveTo(drop.x, drop.y);
+        rainCtx.lineTo(drop.x - 3, drop.y + drop.length);
+        rainCtx.stroke();
+        drop.y += drop.speed;
+        drop.x -= 1.5;
+        if (drop.y > window.innerHeight) {
+            drop.y = -drop.length;
+            drop.x = Math.random() * window.innerWidth;
+        }
+        if (drop.x < 0) {
+            drop.x = window.innerWidth;
+        }
+    });
+    rainAnimationId = requestAnimationFrame(animateRain);
+}
+function stopRain() {
+    rainCanvas.classList.remove("active");
+    if (rainAnimationId) {
+        cancelAnimationFrame(rainAnimationId);
+        rainAnimationId = null;
+    }
+    rainCtx.clearRect(
+        0, 0,
+        window.innerWidth,
+        window.innerHeight
+    );
+}
+
+// thunderstorm lighting effects
+
+let lightningTimer = null;
+function triggerLightning() {
+    const lightning = document.getElementById("lightningEffect");
+    lightning.classList.remove("flash");
+    // Restart animation
+    void lightning.offsetWidth;
+    lightning.classList.add("flash");
+}
+function startLightning() {
+    if (lightningTimer) return;
+    function scheduleFlash() {
+        const delay = Math.random() * 1800 + 1200;
+        lightningTimer = setTimeout(() => {
+            triggerLightning();
+            lightningTimer = null;
+            scheduleFlash();
+        }, delay);
+    }
+    scheduleFlash();
+}
+function stopLightning() {
+    clearTimeout(lightningTimer);
+    lightningTimer = null;
+    document.getElementById("lightningEffect")
+        .classList.remove("flash");
+}
+
+//------------------------------
+// weather Effect animation function start 
+//------------------------------
+function updateWeatherEffect(weatherCode) {
+    const snowCodes = [71, 73, 75, 77, 85, 86];
+    const thunderCodes = [95, 96, 99];
+    const rainCodes = [
+        51, 53, 55, 56, 57,
+        61, 63, 65, 66, 67,
+        80, 81, 82
+    ];
+    stopSnowfall();
+    stopRain();
+    stopLightning();
+    if (thunderCodes.includes(weatherCode)) {
+        startRain("heavy");
+        startLightning();
+    }
+    else if (snowCodes.includes(weatherCode)) {
+        startSnowfall();
+    }
+    else if (rainCodes.includes(weatherCode)) {
+        if ([51, 53, 56, 61, 66, 80].includes(weatherCode)) {
+            startRain("light");
+        }
+        else if ([55, 57, 63, 67, 81].includes(weatherCode)) {
+            startRain("moderate");
+        }
+        else {
+            startRain("heavy");
+        }
+    }
+}
+
 
 //------------------------------
 // Detect User Location
@@ -133,6 +291,7 @@ function getWeatherCondition(code) {
     return weatherConditions[code] || "Unknown condition";
 }
 
+
 // =========================================
 // REUSABLE WEATHER FUNCTION
 // =========================================
@@ -188,17 +347,20 @@ async function loadWeather(location) {
 
         const data = await weatherResponse.json();
 
-
         //--------------------------
         // Moon Phase
         //--------------------------
-
         updateMoonPhase();
 
+        //------------
+        // weather effect
+        //------------
+        updateWeatherEffect(data.current.weather_code);
 
         //--------------------------
         // Update Dashboard
         //--------------------------
+
 
         cityName.textContent = displayLocation || "Your Location";
 
@@ -652,22 +814,23 @@ async function loadWeather(location) {
 
         const sunrise = data.daily.sunrise[0];
         const sunset = data.daily.sunset[0];
-
-        console.log(data.daily.sunset[0]);
-
+       
         document.querySelector('[data-field="sunrise"]').textContent =
             new Date(sunrise).toLocaleTimeString('en-US', {
                 hour: 'numeric',
                 minute: '2-digit'
             });
-
         document.querySelector('[data-field="sunset"]').textContent =
             new Date(sunset).toLocaleTimeString('en-US', {
                 hour: 'numeric',
                 minute: '2-digit'
             });
-
-
+        document.querySelector('[data-field="currentTime"]').textContent =
+            new Date().toLocaleTimeString('en-US', {
+                hour: 'numeric',
+                minute: '2-digit',
+                timeZone: data.timezone
+            });
         // Sunset or sunrise handler
         updateSunPosition(
             data.daily.sunrise[0],
@@ -800,30 +963,21 @@ searchForm.addEventListener('submit', async (event) => {
         `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=5&language=en&format=json`;
 
     try {
-
         // Get city coordinates
         const response = await fetch(geoURL);
-
         if (!response.ok) {
             throw new Error('Location request failed');
         }
-
         const coordinateData = await response.json();
-
         if (!coordinateData.results || coordinateData.results.length === 0) {
             alert('City not found');
             return;
         }
-
         const location = coordinateData.results[0];
-
         // Call the same reusable weather function
         await loadWeather(location);
-
     } catch (error) {
-
         console.error('Search Error:', error);
-
         alert('Unable to find this location. Please try again.');
     }
 
@@ -914,10 +1068,6 @@ function initializeWeatherMap(latitude, longitude, city) {
     weatherMarker.bindPopup(city).openPopup();
 }
 
-
-console.log("Heatmap plugin:", typeof L.heatLayer);
-
-
 async function loadPrecipitationLayer(latitude, longitude) {
 
     try {
@@ -943,16 +1093,26 @@ async function loadPrecipitationLayer(latitude, longitude) {
         const precipURL =
             `https://api.open-meteo.com/v1/forecast?latitude=${latitudes}&longitude=${longitudes}&hourly=precipitation&forecast_hours=24&timezone=auto`;
 
-        const response = await fetch(precipURL);
-
-        if (!response.ok) {
-            throw new Error("Precipitation request failed");
+        let response;
+       for (let attempt = 1; attempt <= 3; attempt++) {
+        response = await fetch(precipURL);
+        if (response.ok) {
+        break;
         }
+        // Retry temporary server errors
+        if (response.status !== 503 && response.status !== 429) {
+        throw new Error(`Precipitation request failed: ${response.status}`);
+        }
+        console.log(`Precipitation retry: ${attempt}`);
+       if (attempt < 3) {
+        await new Promise(resolve => setTimeout(resolve, attempt * 1500));
+      }
+}
+if (!response.ok) {
+    throw new Error(`Precipitation API unavailable: ${response.status}`);
+}
 
-        const weatherData = await response.json();
-
-        // Multiple locations return an array of objects
-        console.log("Raw precipitation API data:", weatherData);
+const weatherData = await response.json();
 
         const locations = Array.isArray(weatherData)
             ? weatherData
@@ -1004,9 +1164,6 @@ async function loadPrecipitationLayer(latitude, longitude) {
 
             precipitationLayer.setLatLngs(heatPoints);
         }
-
-        console.log("24-hour precipitation heatmap:", heatPoints);
-
     } catch (error) {
 
         console.error("Precipitation Map Error:", error);
